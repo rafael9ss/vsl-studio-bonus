@@ -1,0 +1,43 @@
+{
+  "name": "vsl-studio",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "scripts": {
+    "instalar": "node scripts/instalar.mjs",
+    "diagnostico": "node scripts/diagnostico.mjs",
+    "publicar": "node scripts/publicar.mjs",
+    "demo": "npm run build:embed && node scripts/demo.ts",
+    "dev": "npm run build:embed && vite",
+    "acesso": "node scripts/acesso.ts",
+    "build": "npm run build:embed && npm run build:app",
+    "build:app": "tsc --noEmit && vite build",
+    "build:embed": "vite build --config vite.embed.config.ts --logLevel warn",
+    "test": "node --test tests/*.test.ts",
+    "check": "node scripts/check.ts",
+    "migrate": "node scripts/migrate.ts"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.58.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "recharts": "^3.10.1"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.3",
+    "@netlify/functions": "^5.3.0",
+    "@tailwindcss/vite": "^4.2.1",
+    "@types/node": "^22.16.5",
+    "@types/pg": "^8.21.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^5.2.0",
+    "pg": "^8.23.0",
+    "tailwindcss": "^4.2.1",
+    "typescript": "^5.8.3",
+    "vite": "^8.2.1"
+  },
+  "engines": {
+    "node": ">=22.18"
+  }
+}

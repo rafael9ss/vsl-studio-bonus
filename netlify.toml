@@ -1,0 +1,50 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+  functions = "netlify/functions"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# API
+[[redirects]]
+  from = "/api/config/*"
+  to = "/.netlify/functions/config/:splat"
+  status = 200
+
+[[redirects]]
+  from = "/api/collect"
+  to = "/.netlify/functions/collect"
+  status = 200
+
+[[redirects]]
+  from = "/api/cta"
+  to = "/.netlify/functions/cta"
+  status = 200
+
+# SPA do painel
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# O script de embed roda em domínios de terceiros: precisa de CORS e de um
+# cache curto, para que trocar a config no painel reflita rápido.
+[[headers]]
+  for = "/e.js"
+  [headers.values]
+    Access-Control-Allow-Origin = "*"
+    Cache-Control = "public, max-age=300, must-revalidate"
+    Content-Type = "application/javascript; charset=utf-8"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "SAMEORIGIN"
+    Referrer-Policy = "strict-origin-when-cross-origin"

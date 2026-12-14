@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>VSL Studio — playground do player</title>
+    <style>
+      body {
+        margin: 0;
+        background: #0b1220;
+        color: #e6e9f0;
+        font-family: ui-sans-serif, system-ui, sans-serif;
+      }
+      main { max-width: 760px; margin: 0 auto; padding: 24px 16px 120px; }
+      h1 { font-size: 18px; margin: 0 0 4px; }
+      p.lead { margin: 0 0 20px; color: #98a1b5; font-size: 13px; line-height: 1.5; }
+      .log {
+        margin-top: 20px; border: 1px solid #2a3142; border-radius: 10px;
+        padding: 12px; font-family: ui-monospace, monospace; font-size: 12px;
+        color: #98a1b5; max-height: 220px; overflow-y: auto;
+      }
+      .spacer { height: 120vh; }
+      .revelado {
+        margin-top: 16px; border: 1px solid #34d399; border-radius: 10px;
+        padding: 14px; color: #34d399; font-size: 14px; font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Playground do player</h1>
+      <p class="lead">
+        Roda o mesmo código do <code>e.js</code> com uma configuração local, sem banco e sem enviar nada.
+        Serve para testar autoplay, progresso inteligente, mini-ganchos, CTA e PiP antes de publicar.
+        Role a página para ver o picture-in-picture.
+      </p>
+
+      <div id="player"></div>
+
+      <div class="revelado" hidden data-vsl-reveal="8">
+        Este bloco estava com <code>hidden</code> e apareceu no segundo 8 do vídeo.
+      </div>
+
+      <p><a href="#checkout" data-vsl-cta="botao-da-pagina" style="color: #62d2ff">Botão da sua página (data-vsl-cta)</a></p>
+
+      <div class="log" id="log">eventos aparecem aqui…</div>
+      <div class="spacer"></div>
+    </main>
+
+    <script type="module" src="/src/demo/main.ts"></script>
+  </body>
+</html>
